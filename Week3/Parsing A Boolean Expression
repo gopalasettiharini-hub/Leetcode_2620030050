@@ -1,0 +1,37 @@
+class Solution {
+    private int idx = 0;
+
+    public boolean parseBoolExpr(String expression) {
+        char ch = expression.charAt(idx++);
+        if (ch == 't') {
+            return true;
+        }
+        if (ch == 'f') {
+            return false;
+        }
+        idx++;
+        if (ch == '!') {
+            boolean result = !parseBoolExpr(expression);
+            idx++;
+            return result;
+        }
+
+        boolean isAnd = (ch == '&');
+        boolean result = isAnd;
+
+        while (expression.charAt(idx) != ')') {
+            boolean sub = parseBoolExpr(expression);
+            if (isAnd) {
+                result &= sub;
+            } else {
+                result |= sub;
+            }
+            if (expression.charAt(idx) == ',') {
+                idx++;
+            }
+        }
+
+        idx++;
+        return result;
+    }
+}
